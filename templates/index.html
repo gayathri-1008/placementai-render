@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementAI | Student Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=20261218b">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Placement<span>AI</span></h2>
+        <p class="muted">CAREER INTELLIGENCE</p>
+        <nav>
+            <button class="nav-link" type="button" onclick="showPage('resume')">Resume Upload</button>
+            <button class="nav-link" type="button" onclick="showPage('coding')">Coding Assessment</button>
+            <button class="nav-link" type="button" onclick="showPage('interview')">Mock Interview & Roadmap</button>
+            <button class="nav-link" type="button" onclick="showPage('dashboard')">Dashboard</button>
+        </nav>
+        <p class="muted bottom">STUDENT PORTAL · 2026</p>
+    </aside>
+
+    <main>
+        <section id="front" class="page active-page landing-page">
+            <div class="landing-card">
+                <p class="landing-label">CAREER INTELLIGENCE</p>
+                <h1>PlacementAI</h1>
+                <p>Upload your resume, assess missing skills, practice an interview, and build your learning roadmap.</p>
+                <button type="button" onclick="showPage('resume')">Start Placement Journey</button>
+            </div>
+        </section>
+
+        <section id="dashboard" class="page">
+            <div class="welcome">
+                <div>
+                    <p>YOUR CAREER JOURNEY</p>
+                    <h2>Build your placement readiness 🚀</h2>
+                    <p>Track your progress and identify what to improve next.</p>
+                </div>
+                <button onclick="updateDashboard()">Refresh scores</button>
+            </div>
+
+            <h2 class="section-title">Your Skill Readiness</h2>
+            <div class="grid" id="skills">
+                <p>Loading skill scores...</p>
+            </div>
+            <div class="page-actions">
+                <button type="button" class="secondary" onclick="showPage('interview')">Back</button>
+                <span></span>
+            </div>
+        </section>
+
+        <section id="resume" class="panel page">
+            <h2>Resume Skill-Gap Analyzer</h2>
+            <p>Upload your resume and select a target role to identify missing skills.</p>
+
+            <label for="targetCompany">Target company</label>
+            <select id="targetCompany">
+                <option value="" selected disabled>Select company</option>
+                <option value="TCS">TCS</option>
+                <option value="Wipro">Wipro</option>
+                <option value="Infosys">Infosys</option>
+            </select>
+
+            <label for="role">Target job role</label>
+            <select id="role">
+                <option value="Software Developer">Software Developer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="AI Engineer">AI Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+            </select>
+
+            <label for="resumeFile">Upload resume (PDF or TXT)</label>
+            <input id="resumeFile" type="file" accept=".pdf,.txt">
+
+            <button onclick="analyzeResume()">Analyze Resume</button>
+            <div id="resumeResult" class="result"></div>
+            <div class="page-actions">
+                <span></span>
+                <button type="button" onclick="showPage('coding')">Next: Coding Assessment</button>
+            </div>
+        </section>
+
+        <section id="coding" class="panel page">
+            <div class="learning-header">
+                <div>
+                    <h2>Learning Assessment</h2>
+                    <p>Master every missing skill from zero to your target company's interview level.</p>
+                </div>
+                <div id="learningMeta" class="learning-meta"></div>
+            </div>
+
+            <div id="learningOverallBar" class="learning-overall-wrap" hidden>
+                <div class="learning-overall-labels">
+                    <span id="learningOverallText">Overall Skill Path: 0%</span>
+                    <span id="learningOverallStatus"></span>
+                </div>
+                <div class="bar"><div id="learningOverallFill" style="width:0%"></div></div>
+            </div>
+
+            <div id="learningShell" class="learning-shell">
+                <aside id="learningSkillSidebar" class="learning-skill-sidebar"></aside>
+                <div id="learningMain" class="learning-main">
+                    <p class="muted-text">Analyze your resume first to generate your personalized learning path.</p>
+                </div>
+            </div>
+
+            <div class="page-actions">
+                <button type="button" class="secondary" onclick="showPage('resume')">Back</button>
+                <div class="unlock-action-wrap">
+                    <span id="mockUnlockHint" class="unlock-hint"></span>
+                    <button type="button" id="nextMockInterviewBtn" onclick="handleNextMockInterview()">
+                        Next: Mock Interview
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="interview" class="panel page">
+            <h2>Mock Interview</h2>
+            <p>Practice explaining your skills and technical knowledge.</p>
+
+            <button id="startInterviewButton" onclick="startInterview()">
+                Start Mock Interview
+            </button>
+
+            <div class="question" id="interviewQuestion">
+                Click "Start Mock Interview" to begin.
+            </div>
+
+            <textarea id="interviewAnswer"
+                      placeholder="Type your interview answer..."
+                      disabled></textarea>
+
+            <button id="evaluateInterviewButton"
+                    onclick="evaluateInterview()"
+                    disabled>
+                Submit Answer
+            </button>
+
+            <div id="interviewResult" class="result"></div>
+
+            <h2>Your Learning Roadmap</h2>
+            <p>Recommendations based on your resume and assessment progress.</p>
+
+            <button onclick="loadRoadmap()">Refresh Roadmap</button>
+            <div id="roadmapContent">
+                <p>Analyze your resume to generate your roadmap.</p>
+            </div>
+            <div class="page-actions">
+                <button type="button" class="secondary" onclick="showPage('coding')">Back</button>
+                <button type="button" onclick="showPage('dashboard')">Next: Dashboard</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{% static 'script.js' %}?v=20261218b"></script>
+</body>
+</html>
